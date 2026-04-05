@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpinToss — Coin Flip, Spin Wheel, Dice & More | raam214.me</title>
+  <meta name="description" content="Free online decision tools — coin flip, spin the wheel, dice roller, random number picker, yes/no oracle. Instant. No ads. Mobile friendly.">
+  <meta name="keywords" content="coin flip online, spin the wheel, dice roller, random number generator, yes no picker, heads or tails, wheel of names">
+  <meta property="og:title" content="SpinToss — Free Decision Tools">
+  <meta property="og:description" content="Flip it. Spin it. Roll it. Decide it. Free forever.">
+  <meta property="og:url" content="https://raam214.me">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://raam214.me">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero { padding: 48px 0 0; }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 14vw, 80px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero h1 .neon { color: var(--neon); -webkit-text-stroke: 2px var(--black); }
+    .hero h1 .red  { color: var(--neon2); }
+    .tagline {
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      border-left: 4px solid var(--neon);
+      padding-left: 12px;
+    }
+    .fifth-card {
+      grid-column: span 2;
+      border-bottom: none !important;
+      border-right: none !important;
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 5px 12px;
+      border: 2px solid var(--black);
+      text-transform: uppercase;
+    }
+    .badge.green { background: var(--neon); }
+    .badge.yellow { background: var(--neon3); }
+    .ticker {
+      border-top: var(--border);
+      border-bottom: var(--border);
+      overflow: hidden;
+      padding: 10px 0;
+      margin: 0 -20px 0;
+      background: var(--black);
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--neon);
+      padding: 0 32px;
+      text-transform: uppercase;
+    }
+    .ticker-item .dot { color: var(--neon2); margin-right: 32px; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <span style="font-size:11px;letter-spacing:2px;color:#888;text-transform:uppercase">raam214.me</span>
+</nav>
+
+<div class="page">
+  <div class="hero fade-up">
+    <div class="eyebrow">Free Decision Tools</div>
+    <h1>
+      STOP<br>
+      THINK<span class="red">ING</span><br>
+      START<br>
+      <span class="neon">SPIN</span>NING
+    </h1>
+    <p class="tagline">Spin it · Toss it · Decide it</p>
+    <div class="badge-row">
+      <span class="badge green">100% Free</span>
+      <span class="badge yellow">No Signup</span>
+      <span class="badge">Mobile Ready</span>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">🪙 Coin Flip <span class="dot">✦</span></span>
+      <span class="ticker-item">🎡 Spin Wheel <span class="dot">✦</span></span>
+      <span class="ticker-item">🎲 Dice Roll <span class="dot">✦</span></span>
+      <span class="ticker-item">🔢 Number Pick <span class="dot">✦</span></span>
+      <span class="ticker-item">🎱 Yes / No <span class="dot">✦</span></span>
+      <span class="ticker-item">🪙 Coin Flip <span class="dot">✦</span></span>
+      <span class="ticker-item">🎡 Spin Wheel <span class="dot">✦</span></span>
+      <span class="ticker-item">🎲 Dice Roll <span class="dot">✦</span></span>
+      <span class="ticker-item">🔢 Number Pick <span class="dot">✦</span></span>
+      <span class="ticker-item">🎱 Yes / No <span class="dot">✦</span></span>
+    </div>
+  </div>
+
+  <div class="tool-grid" style="margin-top:0">
+    <a class="tool-card" href="flip.html">
+      <span class="tool-icon">🪙</span>
+      <span class="tool-name">Flip It</span>
+      <span class="tool-desc">Heads or Tails</span>
+    </a>
+    <a class="tool-card" href="spin.html">
+      <span class="tool-icon">🎡</span>
+      <span class="tool-name">Spin It</span>
+      <span class="tool-desc">Wheel of Fortune</span>
+    </a>
+    <a class="tool-card" href="dice.html">
+      <span class="tool-icon">🎲</span>
+      <span class="tool-name">Roll It</span>
+      <span class="tool-desc">Dice Roller</span>
+    </a>
+    <a class="tool-card" href="number.html">
+      <span class="tool-icon">🔢</span>
+      <span class="tool-name">Pick It</span>
+      <span class="tool-desc">Random Number</span>
+    </a>
+    <a class="tool-card fifth-card" href="oracle.html">
+      <span class="tool-icon">🎱</span>
+      <span class="tool-name">Oracle</span>
+      <span class="tool-desc">Yes / No · The Universe Decides</span>
+    </a>
+  </div>
+
+  <a class="btn-main" href="flip.html">
+    DECIDE NOW →
+  </a>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="https://raam214.me">raam214.me</a> · Free forever · No ads · No BS
+  <br><br>
+  <span style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a href="flip.html">coin flip</a> ·
+    <a href="spin.html">spin the wheel</a> ·
+    <a href="dice.html">dice roller</a> ·
+    <a href="number.html">random number</a> ·
+    <a href="oracle.html">yes no oracle</a>
+  </span>
+</footer>
+
+</body>
+</html>

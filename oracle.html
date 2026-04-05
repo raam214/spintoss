@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yes or No Oracle — Magic 8 Ball | SpinToss</title>
+  <meta name="description" content="Free yes or no oracle. Ask any question and get an instant answer. Like a magic 8 ball but better.">
+  <meta name="keywords" content="yes or no oracle, magic 8 ball, yes no picker, random yes no, should I, decision maker">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <a class="back-btn" href="index.html">← ALL TOOLS</a>
+</nav>
+
+<div class="page">
+  <div style="padding-top:32px" class="fade-up">
+    <div class="eyebrow">Yes / No Oracle</div>
+    <h1 style="font-family:var(--font-head);font-size:clamp(38px,11vw,64px);font-weight:800;line-height:0.9;letter-spacing:-2px;text-transform:uppercase;margin-bottom:24px">
+      THE UNIVERSE<br><span style="color:var(--neon);-webkit-text-stroke:2px var(--black)">DECIDES.</span>
+    </h1>
+  </div>
+
+  <input class="q-input" id="question" placeholder="Ask your question...">
+
+  <div class="magic-ball-wrap">
+    <div class="magic-ball" id="magicBall" onclick="askOracle()">
+      <div class="ball-text" id="ballText">ASK ME</div>
+    </div>
+  </div>
+
+  <button class="btn-neon" onclick="askOracle()">🎱 REVEAL THE ANSWER</button>
+
+  <div style="margin-top:20px">
+    <div class="history-label">PAST ANSWERS</div>
+    <div class="history-chips" id="oracleHistory" style="flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="index.html">raam214.me</a>
+</footer>
+
+<script>
+  const answers = [
+    'YES! 🔥','NO.','ABSOLUTELY!','NOT A CHANCE.','DEFINITELY!',
+    'ASK AGAIN.','VERY LIKELY!','UNLIKELY.','WITHOUT DOUBT!',
+    'FOCUS & ASK AGAIN.','SIGNS POINT YES.','DON\'T COUNT ON IT.',
+    'HELL YES.','HELL NO.','THE STARS SAY YES.','THE STARS SAY NO.'
+  ];
+
+  const yesAnswers = new Set(['YES! 🔥','ABSOLUTELY!','DEFINITELY!','VERY LIKELY!','WITHOUT DOUBT!','HELL YES.','THE STARS SAY YES.','SIGNS POINT YES.']);
+
+  let oracleHistory = [];
+
+  function askOracle() {
+    const q = document.getElementById('question').value.trim();
+    const ball = document.getElementById('magicBall');
+    const text = document.getElementById('ballText');
+
+    text.classList.remove('shake');
+    void text.offsetWidth;
+    text.classList.add('shake');
+    text.textContent = '...';
+    ball.style.borderColor = 'var(--neon)';
+
+    setTimeout(() => {
+      const answer = answers[Math.floor(Math.random() * answers.length)];
+      text.textContent = answer;
+      const isYes = yesAnswers.has(answer);
+      ball.style.background = isYes ? '#001a0d' : '#1a0005';
+      ball.style.borderColor = isYes ? 'var(--neon)' : 'var(--neon2)';
+      text.style.color = isYes ? 'var(--neon)' : 'var(--neon2)';
+
+      if (q) {
+        oracleHistory.unshift({ q, a: answer, yes: isYes });
+        if (oracleHistory.length > 5) oracleHistory.pop();
+        renderHistory();
+      }
+    }, 500);
+  }
+
+  function renderHistory() {
+    const el = document.getElementById('oracleHistory');
+    el.innerHTML = oracleHistory.map(item =>
+      `<div style="padding:10px;border:var(--border);background:${item.yes ? '#f0fff8' : '#fff0f3'}">
+        <div style="font-size:11px;color:#888;margin-bottom:4px">${item.q}</div>
+        <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:${item.yes ? 'var(--neon2)' : 'var(--black)'}">${item.a}</div>
+      </div>`
+    ).join('');
+  }
+</script>
+</body>
+</html>

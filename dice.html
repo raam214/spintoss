@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice Roller Online — D6, D20, D12 | SpinToss</title>
+  <meta name="description" content="Free online dice roller. Roll D4, D6, D8, D10, D12, D20. Roll up to 6 dice at once. Instant results.">
+  <meta name="keywords" content="dice roller online, roll dice, D20 dice, D6 roller, random dice, tabletop dice, DND dice">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <a class="back-btn" href="index.html">← ALL TOOLS</a>
+</nav>
+
+<div class="page">
+  <div style="padding-top:32px" class="fade-up">
+    <div class="eyebrow">Dice Roller</div>
+    <h1 style="font-family:var(--font-head);font-size:clamp(42px,12vw,68px);font-weight:800;line-height:0.9;letter-spacing:-2px;text-transform:uppercase;margin-bottom:24px">
+      ROLL<br><span style="color:var(--neon);-webkit-text-stroke:2px var(--black)">IT.</span>
+    </h1>
+  </div>
+
+  <div style="margin-bottom:8px">
+    <div class="history-label" style="margin-bottom:8px">NUMBER OF DICE</div>
+    <div class="ctrl-row" id="countBtns">
+      <button class="ctrl-btn active" onclick="setCount(1,this)">1</button>
+      <button class="ctrl-btn" onclick="setCount(2,this)">2</button>
+      <button class="ctrl-btn" onclick="setCount(3,this)">3</button>
+      <button class="ctrl-btn" onclick="setCount(4,this)">4</button>
+      <button class="ctrl-btn" onclick="setCount(5,this)">5</button>
+      <button class="ctrl-btn" onclick="setCount(6,this)">6</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="history-label" style="margin-bottom:8px">DICE TYPE</div>
+    <div class="ctrl-row" id="sideBtns">
+      <button class="ctrl-btn" onclick="setSides(4,this)">D4</button>
+      <button class="ctrl-btn active" onclick="setSides(6,this)">D6</button>
+      <button class="ctrl-btn" onclick="setSides(8,this)">D8</button>
+      <button class="ctrl-btn" onclick="setSides(10,this)">D10</button>
+      <button class="ctrl-btn" onclick="setSides(12,this)">D12</button>
+      <button class="ctrl-btn" onclick="setSides(20,this)">D20</button>
+    </div>
+  </div>
+
+  <div class="dice-wrap" id="diceWrap"></div>
+
+  <div class="result-box" style="min-height:80px;padding:20px">
+    <div class="result-label">TOTAL</div>
+    <div class="result-value" id="diceTotal">—</div>
+    <div class="result-sub" id="diceBreak"></div>
+  </div>
+
+  <button class="btn-neon" onclick="rollDice()">🎲 ROLL DICE</button>
+
+  <div style="margin-top:20px">
+    <div class="history-label">ROLL HISTORY</div>
+    <div class="history-chips" id="diceHistory"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="index.html">raam214.me</a>
+</footer>
+
+<script>
+  let diceCount = 1, diceSides = 6, history = [];
+
+  const faces6 = ['', '⚀','⚁','⚂','⚃','⚄','⚅'];
+
+  function renderDice() {
+    const wrap = document.getElementById('diceWrap');
+    wrap.innerHTML = Array(diceCount).fill(0).map((_, i) =>
+      `<div class="die" id="die${i}">?</div>`
+    ).join('');
+  }
+
+  function setCount(n, btn) {
+    diceCount = n;
+    document.querySelectorAll('#countBtns .ctrl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDice();
+  }
+
+  function setSides(n, btn) {
+    diceSides = n;
+    document.querySelectorAll('#sideBtns .ctrl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDice();
+  }
+
+  function rollDice() {
+    const results = [];
+    for (let i = 0; i < diceCount; i++) {
+      const die = document.getElementById(`die${i}`);
+      die.classList.remove('rolling');
+      void die.offsetWidth;
+      die.classList.add('rolling');
+
+      setTimeout(() => {
+        const val = Math.floor(Math.random() * diceSides) + 1;
+        results[i] = val;
+        die.textContent = diceSides === 6 ? faces6[val] : val;
+        die.style.color = val === diceSides ? 'var(--neon)' : '';
+
+        if (results.filter(v => v !== undefined).length === diceCount) {
+          const sum = results.reduce((a, b) => a + b, 0);
+          document.getElementById('diceTotal').textContent = sum;
+          document.getElementById('diceBreak').textContent = results.join(' + ');
+
+          history.unshift(`${diceCount}D${diceSides}: ${sum}`);
+          if (history.length > 8) history.pop();
+          const hEl = document.getElementById('diceHistory');
+          hEl.innerHTML = history.map(h => `<span class="h-chip">${h}</span>`).join('');
+        }
+      }, 100 + i * 100);
+    }
+  }
+
+  renderDice();
+</script>
+</body>
+</html>

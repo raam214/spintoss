@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin Flip Online — Heads or Tails | SpinToss</title>
+  <meta name="description" content="Free online coin flip. Flip a coin — heads or tails instantly. Track your streak and stats. No signup needed.">
+  <meta name="keywords" content="coin flip online, heads or tails, flip a coin, online coin toss, random coin flip">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <a class="back-btn" href="index.html">← ALL TOOLS</a>
+</nav>
+
+<div class="page">
+  <div style="padding-top:32px" class="fade-up">
+    <div class="eyebrow">Coin Flip</div>
+    <h1 style="font-family:var(--font-head);font-size:clamp(42px,12vw,68px);font-weight:800;line-height:0.9;letter-spacing:-2px;text-transform:uppercase;margin-bottom:24px">
+      FLIP<br><span style="color:var(--neon);-webkit-text-stroke:2px var(--black)">IT.</span>
+    </h1>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-num" id="hCount">0</div>
+      <div class="stat-lbl">Heads</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="tCount">0</div>
+      <div class="stat-lbl">Tails</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="total">0</div>
+      <div class="stat-lbl">Total</div>
+    </div>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <div class="coin-stage">
+      <div class="coin-inner" id="coinInner">
+        <div class="coin-face coin-heads">H</div>
+        <div class="coin-face coin-tails">T</div>
+      </div>
+    </div>
+    <div class="result-label" id="resultLabel">TAP TO FLIP</div>
+  </div>
+
+  <button class="btn-neon" id="flipBtn" onclick="flipCoin()">
+    🪙 FLIP THE COIN
+  </button>
+
+  <div style="margin-top:20px">
+    <div class="history-label">Streak (last 20 flips)</div>
+    <div class="streak-wrap" id="streakWrap"></div>
+  </div>
+
+  <button class="btn-main" style="margin-top:20px;background:transparent;color:var(--black)" onclick="resetStats()">
+    RESET STATS
+  </button>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="index.html">raam214.me</a>
+</footer>
+
+<script>
+  let h = 0, t = 0, streak = [], flipping = false;
+
+  function flipCoin() {
+    if (flipping) return;
+    flipping = true;
+
+    const btn = document.getElementById('flipBtn');
+    btn.disabled = true;
+    btn.textContent = 'FLIPPING...';
+
+    const coin = document.getElementById('coinInner');
+    const isHeads = Math.random() < 0.5;
+    const spins = 5 + Math.floor(Math.random() * 4);
+    const endDeg = isHeads ? spins * 360 : spins * 360 + 180;
+
+    coin.style.setProperty('--spin-to', endDeg + 'deg');
+    coin.classList.add('flipping');
+
+    setTimeout(() => {
+      coin.classList.remove('flipping');
+      coin.style.transform = `rotateY(${isHeads ? 0 : 180}deg)`;
+
+      if (isHeads) h++; else t++;
+      streak.push(isHeads ? 'h' : 't');
+      if (streak.length > 20) streak.shift();
+
+      document.getElementById('hCount').textContent = h;
+      document.getElementById('tCount').textContent = t;
+      document.getElementById('total').textContent = h + t;
+      document.getElementById('resultLabel').textContent = isHeads ? '🎉 HEADS!' : '🔴 TAILS!';
+
+      renderStreak();
+
+      flipping = false;
+      btn.disabled = false;
+      btn.textContent = '🪙 FLIP AGAIN';
+    }, 1250);
+  }
+
+  function renderStreak() {
+    const wrap = document.getElementById('streakWrap');
+    wrap.innerHTML = streak.map(s =>
+      `<div class="s-dot ${s}">${s.toUpperCase()}</div>`
+    ).join('');
+  }
+
+  function resetStats() {
+    h = 0; t = 0; streak = [];
+    document.getElementById('hCount').textContent = 0;
+    document.getElementById('tCount').textContent = 0;
+    document.getElementById('total').textContent = 0;
+    document.getElementById('resultLabel').textContent = 'TAP TO FLIP';
+    document.getElementById('coinInner').style.transform = '';
+    document.getElementById('flipBtn').textContent = '🪙 FLIP THE COIN';
+    renderStreak();
+  }
+</script>
+</body>
+</html>

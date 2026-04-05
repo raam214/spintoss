@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spin the Wheel — Custom Wheel Spinner | SpinToss</title>
+  <meta name="description" content="Free custom spin the wheel tool. Add your own options and spin! Perfect for decisions, games, prizes and more.">
+  <meta name="keywords" content="spin the wheel, wheel spinner, random wheel, wheel of names, custom spin wheel, decision wheel">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <a class="back-btn" href="index.html">← ALL TOOLS</a>
+</nav>
+
+<div class="page">
+  <div style="padding-top:32px" class="fade-up">
+    <div class="eyebrow">Spin the Wheel</div>
+    <h1 style="font-family:var(--font-head);font-size:clamp(42px,12vw,68px);font-weight:800;line-height:0.9;letter-spacing:-2px;text-transform:uppercase;margin-bottom:24px">
+      SPIN<br><span style="color:var(--neon);-webkit-text-stroke:2px var(--black)">IT.</span>
+    </h1>
+  </div>
+
+  <div class="seg-list" id="segList"></div>
+
+  <div class="wheel-pointer">▼</div>
+  <canvas id="wheelCanvas" width="300" height="300"></canvas>
+
+  <div class="result-box" id="wheelResult" style="min-height:80px;padding:20px">
+    <div class="result-label">RESULT</div>
+    <div class="result-value" id="spinResult" style="font-size:32px">—</div>
+  </div>
+
+  <button class="btn-neon" id="spinBtn" onclick="doSpin()">
+    🎡 SPIN THE WHEEL
+  </button>
+
+  <div style="margin-top:16px;display:flex;gap:8px">
+    <input id="newSeg" class="q-input" placeholder="Add option..." style="flex:1;margin:0" onkeydown="if(event.key==='Enter')addSeg()">
+    <button class="ctrl-btn" onclick="addSeg()" style="white-space:nowrap">+ ADD</button>
+  </div>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="index.html">raam214.me</a>
+</footer>
+
+<script>
+  let segs = ['Pizza 🍕','Coffee ☕','Burger 🍔','Sushi 🍣','Tacos 🌮','Ice Cream 🍦'];
+  const COLORS = ['#00FFB2','#0a0a0a','#FF003C','#FFEA00','#00D4FF','#FF6B35','#8B5CF6','#EC4899'];
+  let spinning = false, angle = 0;
+
+  function renderSegs() {
+    const list = document.getElementById('segList');
+    list.innerHTML = segs.map((s, i) =>
+      `<span class="seg-tag" onclick="removeSeg(${i})">${s} ✕</span>`
+    ).join('') + `<button class="add-seg-btn" onclick="document.getElementById('newSeg').focus()">+ ADD</button>`;
+    drawWheel();
+  }
+
+  function addSeg() {
+    const inp = document.getElementById('newSeg');
+    const v = inp.value.trim();
+    if (v) { segs.push(v); inp.value = ''; renderSegs(); }
+  }
+
+  function removeSeg(i) {
+    segs.splice(i, 1);
+    if (segs.length === 0) segs = ['Option 1'];
+    renderSegs();
+  }
+
+  function drawWheel() {
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const cx = 150, cy = 150, r = 145;
+    ctx.clearRect(0, 0, 300, 300);
+
+    const step = (2 * Math.PI) / segs.length;
+    segs.forEach((seg, i) => {
+      const start = angle + i * step;
+      const end = angle + (i + 1) * step;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = '#0a0a0a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + (i + 0.5) * step);
+      ctx.textAlign = 'right';
+      const label = seg.length > 12 ? seg.slice(0, 11) + '…' : seg;
+      const isLight = COLORS[i % COLORS.length] === '#0a0a0a' || COLORS[i % COLORS.length] === '#FF003C' || COLORS[i % COLORS.length] === '#8B5CF6';
+      ctx.fillStyle = isLight ? '#fff' : '#0a0a0a';
+      ctx.font = 'bold 13px "Syne", sans-serif';
+      ctx.fillText(label, r - 10, 5);
+      ctx.restore();
+    });
+
+    // Center dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, 14, 0, 2 * Math.PI);
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fill();
+    ctx.strokeStyle = '#00FFB2';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  function doSpin() {
+    if (spinning) return;
+    spinning = true;
+
+    const btn = document.getElementById('spinBtn');
+    btn.disabled = true;
+    btn.textContent = 'SPINNING...';
+    document.getElementById('spinResult').textContent = '...';
+
+    const totalSpins = (6 + Math.random() * 6) * 2 * Math.PI;
+    const duration = 3500;
+    const startAngle = angle;
+    const endAngle = angle + totalSpins;
+    const startTime = performance.now();
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      angle = startAngle + (endAngle - startAngle) * eased;
+      drawWheel();
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        angle = endAngle % (2 * Math.PI);
+        const normalizedAngle = (2 * Math.PI - (angle % (2 * Math.PI))) % (2 * Math.PI);
+        const segAngle = (2 * Math.PI) / segs.length;
+        const idx = Math.floor(normalizedAngle / segAngle) % segs.length;
+        const winner = segs[idx];
+
+        document.getElementById('spinResult').textContent = winner;
+        document.getElementById('wheelResult').querySelector('.result-label').textContent = '🎉 WINNER';
+
+        spinning = false;
+        btn.disabled = false;
+        btn.textContent = '🎡 SPIN AGAIN';
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  renderSegs();
+</script>
+</body>
+</html>

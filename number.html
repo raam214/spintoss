@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Number Generator — Pick Any Range | SpinToss</title>
+  <meta name="description" content="Free random number generator. Pick a number between any range instantly. Great for lotteries, games and decisions.">
+  <meta name="keywords" content="random number generator, pick a number, random number picker, lottery number, lucky number generator">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPIN<span class="slash">/</span>TOSS</a>
+  <a class="back-btn" href="index.html">← ALL TOOLS</a>
+</nav>
+
+<div class="page">
+  <div style="padding-top:32px" class="fade-up">
+    <div class="eyebrow">Random Number</div>
+    <h1 style="font-family:var(--font-head);font-size:clamp(42px,12vw,68px);font-weight:800;line-height:0.9;letter-spacing:-2px;text-transform:uppercase;margin-bottom:24px">
+      PICK<br><span style="color:var(--neon);-webkit-text-stroke:2px var(--black)">IT.</span>
+    </h1>
+  </div>
+
+  <div class="range-group">
+    <div>
+      <label>MIN</label>
+      <input type="number" id="minVal" value="1">
+    </div>
+    <div>
+      <label>MAX</label>
+      <input type="number" id="maxVal" value="100">
+    </div>
+  </div>
+
+  <div class="big-num" id="bigNum">?</div>
+
+  <button class="btn-neon" onclick="pickNum()">🔢 PICK A NUMBER</button>
+
+  <div style="margin-top:20px">
+    <div class="history-label">RECENT PICKS</div>
+    <div class="history-chips" id="numHistory"></div>
+  </div>
+
+  <div style="margin-top:24px;border:var(--border);padding:16px">
+    <div class="history-label" style="margin-bottom:12px">QUICK PRESETS</div>
+    <div class="ctrl-row" style="flex-wrap:wrap">
+      <button class="ctrl-btn" onclick="setRange(1,6)">Dice (1–6)</button>
+      <button class="ctrl-btn" onclick="setRange(1,10)">1–10</button>
+      <button class="ctrl-btn" onclick="setRange(1,100)">1–100</button>
+      <button class="ctrl-btn" onclick="setRange(1,1000)">1–1000</button>
+      <button class="ctrl-btn" onclick="setRange(0,9)">0–9</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>SpinToss</strong> by <a href="index.html">raam214.me</a>
+</footer>
+
+<script>
+  let history = [];
+
+  function pickNum() {
+    const min = parseInt(document.getElementById('minVal').value) || 1;
+    const max = parseInt(document.getElementById('maxVal').value) || 100;
+    if (min >= max) { alert('Min must be less than Max'); return; }
+
+    const el = document.getElementById('bigNum');
+    let count = 0;
+    const interval = setInterval(() => {
+      el.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
+      count++;
+      if (count > 12) {
+        clearInterval(interval);
+        const final = Math.floor(Math.random() * (max - min + 1)) + min;
+        el.textContent = final;
+        history.unshift(final);
+        if (history.length > 10) history.pop();
+        document.getElementById('numHistory').innerHTML =
+          history.map(n => `<span class="h-chip">${n}</span>`).join('');
+      }
+    }, 60);
+  }
+
+  function setRange(min, max) {
+    document.getElementById('minVal').value = min;
+    document.getElementById('maxVal').value = max;
+  }
+</script>
+</body>
+</html>
